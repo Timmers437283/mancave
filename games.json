@@ -35,6 +35,12 @@
       "cover": "Games/1/icon.png",
       "url": "Games/1/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+     {
+      "title": "2048 Cupcakes!",
+      "cover": "Games/2048cupcakes/icon.png",
+      "url": "Games/2048cupcakes/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
