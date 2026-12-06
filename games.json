@@ -41,6 +41,12 @@
       "cover": "Games/2048cupcakes/icon.png",
       "url": "Games/2048cupcakes/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "2DOOM",
+      "cover": "Games/2doom/icon.png",
+      "url": "Games/2doom/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
