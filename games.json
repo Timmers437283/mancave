@@ -71,6 +71,12 @@
       "cover": "Games/PVZF/icon.png",
       "url": "Games/PVZF/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Angry Birds Epic: Web-port",
+      "cover": "Games/AbE/icon.png",
+      "url": "Games/AbE/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
