@@ -35,7 +35,6 @@
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
-            flex-shrink: 0;
         }
 
         .nav {
@@ -47,24 +46,22 @@
         }
 
         .nav-button {
+            width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
-            gap: 9px;
-            padding: 9px 13px;
+            justify-content: center;
             color: #929292;
             background: transparent;
             border: none;
             border-radius: 6px;
-            font-size: 14px;
-            font-weight: 500;
             cursor: pointer;
             transition: color 0.2s, background 0.2s;
         }
 
         .nav-button svg {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
         }
 
         .nav-button:hover {
@@ -87,15 +84,14 @@
         <img src="Resources/caveman.png" class="logo" alt="ManCave">
 
         <nav class="nav">
-            <button class="nav-button">
+            <button class="nav-button" title="Games" aria-label="Games">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5.636 5.636a9 9 0 0 1 13.397 .747l-5.619 5.617l5.619 5.617a9 9 0 1 1 -13.397 -11.981z"></path>
                     <circle cx="11.5" cy="7.5" r="1" fill="currentColor"></circle>
                 </svg>
-                Games
             </button>
 
-            <button class="nav-button">
+            <button class="nav-button" title="AI" aria-label="AI">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path>
                     <path d="M12 2v2"></path>
@@ -107,15 +103,13 @@
                     <path d="M10 8v.01"></path>
                     <path d="M14 8v.01"></path>
                 </svg>
-                AI
             </button>
 
-            <button class="nav-button">
+            <button class="nav-button" title="Settings" aria-label="Settings">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z"></path>
                     <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path>
                 </svg>
-                Settings
             </button>
         </nav>
 
