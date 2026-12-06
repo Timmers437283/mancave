@@ -29,6 +29,12 @@
       "cover": "Games/mb/icon.png",
       "url": "Games/mb/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "1",
+      "cover": "Games/1/icon.png",
+      "url": "Games/1/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
