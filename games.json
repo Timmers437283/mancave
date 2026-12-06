@@ -13,7 +13,7 @@
       "tags": ["Arcade", "Casual"]
     },
     {
-      "title": "60 Seconds: Re-atomized!",
+      "title": "60 Seconds: Re-atomized! Web-port",
       "cover": "Games/60s/icon.png",
       "url": "Games/60s/index.html",
       "tags": ["Arcade", "Casual"]
@@ -58,6 +58,12 @@
       "title": "60 Seconds Burger Run!",
       "cover": "Games/60sbr/icon.png",
       "url": "Games/60sbr/index.html",
+      "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Human Fall Flat! Web-port",
+      "cover": "Games/HFF/icon.png",
+      "url": "Games/HFF/index.html",
       "tags": ["Arcade", "Casual"]
     }
   ]
