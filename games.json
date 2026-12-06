@@ -77,6 +77,12 @@
       "cover": "Games/AbE/icon.png",
       "url": "Games/AbE/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Kindergarten! Web-port",
+      "cover": "Games/K1/icon.png",
+      "url": "Games/K1/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
