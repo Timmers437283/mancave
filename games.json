@@ -1,0 +1,10 @@
+{
+  "games": [
+    {
+      "title": "Example Game",
+      "cover": "Resources/Games/example.png",
+      "url": "Games/example/index.html",
+      "tags": ["Arcade", "Casual"]
+    }
+  ]
+}
