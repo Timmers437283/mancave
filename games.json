@@ -5,6 +5,12 @@
       "cover": "Games/CC/icon.png",
       "url": "Games/CC/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "10 Minutes Till' Dawn",
+      "cover": "Games/10m/icon.png",
+      "url": "Games/10m/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
