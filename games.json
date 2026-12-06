@@ -47,6 +47,12 @@
       "cover": "Games/2doom/icon.png",
       "url": "Games/2doom/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Toon Town! Web-port",
+      "cover": "Games/TT/icon.png",
+      "url": "Games/TT/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
