@@ -53,6 +53,12 @@
       "cover": "Games/TT/icon.png",
       "url": "Games/TT/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "60 Seconds Burger Run!",
+      "cover": "Games/60sbr/icon.png",
+      "url": "Games/60sbr/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
