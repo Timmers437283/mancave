@@ -65,6 +65,12 @@
       "cover": "Games/HFF/icon.png",
       "url": "Games/HFF/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Plants vs. Zombies Fusion! Web-port",
+      "cover": "Games/PVZF/icon.png",
+      "url": "Games/PVZF/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
