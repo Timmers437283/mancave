@@ -11,6 +11,12 @@
       "cover": "Games/10m/icon.png",
       "url": "Games/10m/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "60 Seconds: Re-atomized!",
+      "cover": "Games/60s/icon.png",
+      "url": "Games/60s/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
