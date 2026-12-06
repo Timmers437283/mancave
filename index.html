@@ -1,1 +1,349 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mancave</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: rgb(7, 7, 7);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+}
+
+.topbar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 64px;
+    background: rgb(5, 5, 5);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+}
+
+.logo {
+    height: 44px;
+    width: 44px;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: 28px;
+}
+
+.nav-button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #929292;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color .2s, background .2s;
+}
+
+.nav-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-button:hover {
+    color: white;
+    background: #171717;
+}
+
+.clock {
+    font-size: 14px;
+    font-weight: 500;
+    color: #999;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.game-bar-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 40%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 15px;
+    font-weight: 500;
+    color: #e5e5e5;
+    pointer-events: none;
+}
+
+/* Game library */
+
+.games-container {
+    padding: 32px 24px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+}
+
+.game-card {
+    min-width: 0;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.game-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 25px;
+    transform-style: preserve-3d;
+    transition: transform 0.08s ease-out;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Game player */
+
+.game-player {
+    position: fixed;
+    z-index: 5;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 64px);
+    background: #080808;
+    overflow: hidden;
+    display: none;
+}
+
+.game-player.active {
+    display: block;
+}
+
+.game-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #080808;
+}
+
+@media (max-width: 600px) {
+    .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 16px;
+    }
+
+    .games-container {
+        padding: 20px 16px;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .nav {
+        margin-right: 14px;
+    }
+
+    .game-bar-title {
+        max-width: 30%;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <img src="Resources/caveman.png" class="logo" alt="mancave">
+
+    <div class="game-bar-title" id="gameBarTitle"></div>
+
+    <nav class="nav">
+        <button class="nav-button" title="Games" aria-label="Games" onclick="closeGame()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.636 5.636a9 9 0 0 1 13.397 .747l-5.619 5.617l5.619 5.617a9 9 0 1 1 -13.397 -11.981z"></path>
+                <circle cx="11.5" cy="7.5" r="1" fill="currentColor"></circle>
+            </svg>
+        </button>
+
+        <button class="nav-button" title="AI" aria-label="AI" onclick="closeGame()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path>
+                <path d="M12 2v2"></path>
+                <path d="M9 12v9"></path>
+                <path d="M15 12v9"></path>
+                <path d="M5 16l4 -2"></path>
+                <path d="M15 14l4 2"></path>
+                <path d="M9 18h6"></path>
+                <path d="M10 8v.01"></path>
+                <path d="M14 8v.01"></path>
+            </svg>
+        </button>
+
+        <button class="nav-button" title="Settings" aria-label="Settings" onclick="closeGame()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z"></path>
+                <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <div class="clock" id="clock"></div>
+</header>
+
+<main class="games-container">
+    <div class="games-grid" id="gamesGrid"></div>
+</main>
+
+<div class="game-player" id="gamePlayer">
+    <iframe id="gameFrame" src="about:blank" allowfullscreen></iframe>
+</div>
+
+<script>
+const clock = document.getElementById("clock");
+const gamesGrid = document.getElementById("gamesGrid");
+const gamePlayer = document.getElementById("gamePlayer");
+const gameFrame = document.getElementById("gameFrame");
+const gameBarTitle = document.getElementById("gameBarTitle");
+
+function updateClock() {
+    clock.textContent = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit"
+    }).format(new Date());
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// Randomize games
+
+function shuffleGames(games) {
+    for (let i = games.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [games[i], games[j]] = [games[j], games[i]];
+    }
+
+    return games;
+}
+
+
+// Load games
+
+async function loadGames() {
+    try {
+        const response = await fetch("games.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load games.json");
+        }
+
+        const data = await response.json();
+        const games = shuffleGames([...data.games]);
+
+        games.forEach(game => {
+            const card = document.createElement("div");
+            card.className = "game-card";
+
+            const cover = document.createElement("img");
+            cover.className = "game-cover";
+            cover.src = game.cover;
+            cover.alt = game.title;
+            cover.draggable = false;
+
+            card.appendChild(cover);
+            gamesGrid.appendChild(card);
+
+            card.addEventListener("click", () => openGame(game));
+
+            addTiltEffect(card, cover);
+        });
+
+    } catch (error) {
+        console.error("Error loading games:", error);
+    }
+}
+
+
+// Mouse tilt
+
+function addTiltEffect(card, cover) {
+    card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateY = (x - 0.5) * 20;
+        const rotateX = (0.5 - y) * 20;
+
+        cover.style.transform =
+            `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        cover.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+}
+
+
+// Open game
+
+function openGame(game) {
+    gameFrame.src = game.url;
+    gameBarTitle.textContent = game.title;
+    gamePlayer.classList.add("active");
+}
+
+
+// Close game
+
+function closeGame() {
+    if (!gamePlayer.classList.contains("active")) return;
+
+    gamePlayer.classList.remove("active");
+    gameBarTitle.textContent = "";
+    gameFrame.src = "about:blank";
+}
+
+loadGames();
+</script>
+
+</body>
+</html>
+
