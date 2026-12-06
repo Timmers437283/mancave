@@ -17,6 +17,13 @@
       "cover": "Games/60s/icon.png",
       "url": "Games/60s/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "-3",
+      "cover": "Games/m3/icon.png",
+      "url": "Games/m3/index.html",
+      "tags": ["Arcade", "Casual"]
     }
+  ]
   ]
 }
