@@ -34,20 +34,8 @@
             height: 44px;
             width: 44px;
             object-fit: contain;
-            cursor: pointer;
             user-select: none;
             -webkit-user-drag: none;
-        }
-
-        .logo.pop {
-            animation: pop 0.4s ease;
-        }
-
-        @keyframes pop {
-            0% { transform: scale(1); }
-            35% { transform: scale(1.4) rotate(-8deg); }
-            65% { transform: scale(0.9) rotate(5deg); }
-            100% { transform: scale(1); }
         }
 
         .clock {
@@ -60,20 +48,12 @@
 </head>
 
 <body>
-
     <header class="topbar">
-        <img
-            src="Resources/caveman.png"
-            class="logo"
-            id="caveman"
-            alt="ManCave"
-        >
-
+        <img src="Resources/caveman.png" class="logo" alt="ManCave">
         <div class="clock" id="clock"></div>
     </header>
 
     <script>
-        const caveman = document.getElementById("caveman");
         const clock = document.getElementById("clock");
 
         function updateClock() {
@@ -86,17 +66,6 @@
 
         updateClock();
         setInterval(updateClock, 1000);
-
-        caveman.addEventListener("click", () => {
-            caveman.classList.remove("pop");
-            void caveman.offsetWidth;
-            caveman.classList.add("pop");
-
-            setTimeout(() => {
-                caveman.classList.remove("pop");
-            }, 450);
-        });
     </script>
-
 </body>
 </html>
