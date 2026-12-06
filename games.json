@@ -101,6 +101,12 @@
       "cover": "Games/AB/icon.png",
       "url": "Games/AB/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Angry Birds 2: Web-port",
+      "cover": "Games/AB2/icon.png",
+      "url": "Games/AB2/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
