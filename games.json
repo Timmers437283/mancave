@@ -95,6 +95,12 @@
       "cover": "Games/K3/icon.png",
       "url": "Games/K3/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Angry Birds",
+      "cover": "Games/AB/icon.png",
+      "url": "Games/AB/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
