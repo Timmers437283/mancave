@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
-<link rel="icon" type="image/png" href="aicon.png">
 <title> </title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -636,41 +635,37 @@ button {
     background: #1c1c1c;
 }
 
-/* TYPING */
+/* TYPING LOADER */
 
 .typing {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     padding: 10px 0;
 }
 
-.typing span {
-    width: 6px;
-    height: 6px;
-    background: #aaa;
+.typing-spinner {
+    width: 19px;
+    height: 19px;
+    position: relative;
+    flex-shrink: 0;
     border-radius: 50%;
-    animation: bounce 1s infinite ease-in-out;
+    border: 2px solid rgba(255,255,255,.12);
+    border-top-color: #fff;
+    border-right-color: rgba(255,255,255,.7);
+    animation: typing-spin .8s linear infinite;
 }
 
-.typing span:nth-child(2) { animation-delay: .15s; }
-.typing span:nth-child(3) { animation-delay: .3s; }
-
-@keyframes bounce {
-    0%, 60%, 100% {
-        transform: translateY(0);
-        opacity: .4;
-    }
-    30% {
-        transform: translateY(-5px);
-        opacity: 1;
+@keyframes typing-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
 .typing-label {
     font-size: 12px;
     color: #777;
-    margin-left: 5px;
+    margin-left: 1px;
 }
 
 /* INPUT */
@@ -1020,7 +1015,8 @@ button {
     }
 }
 
-/* Aicon visual refresh */
+/* Visual refresh */
+
 :root {
     --background: #050505;
     --sidebar: #050505;
@@ -1059,11 +1055,9 @@ body, .sidebar, .topbar, .main, .conversation {
     letter-spacing: -.7px;
 }
 
-.brand-icon {
-    width: 27px;
-    height: 27px;
-    object-fit: contain;
-    display: block;
+.icon-button:hover,
+.model-button:hover {
+    background: rgba(255,255,255,.08);
 }
 
 .sidebar-action {
@@ -1359,17 +1353,29 @@ body, .sidebar, .topbar, .main, .conversation {
     }
 }
 
-\n\n/* Distinct glass workspace: navigation and history on the left, conversation on the right. */
-html, body { background: #050505; }
+/* Distinct glass workspace */
+
+html, body {
+    background: #050505;
+}
+
 body {
     background:
       radial-gradient(ellipse at 78% 12%, rgba(255,255,255,.065), transparent 42%),
       radial-gradient(ellipse at 22% 88%, rgba(255,255,255,.035), transparent 38%),
       #050505;
 }
-#app { gap: 10px; padding: 10px; background: transparent; }
+
+#app {
+    gap: 10px;
+    padding: 10px;
+    background: transparent;
+}
+
 .sidebar {
-    width: 258px; min-width: 258px; height: 100%;
+    width: 258px;
+    min-width: 258px;
+    height: 100%;
     padding: 17px 13px;
     border: 1px solid rgba(255,255,255,.105);
     border-radius: 17px;
@@ -1378,37 +1384,68 @@ body {
     backdrop-filter: blur(42px) saturate(135%);
     box-shadow: 0 10px 42px rgba(0,0,0,.28);
 }
-.sidebar-header { margin-bottom: 23px; }
-.brand { min-height: 34px; }
-.brand-icon { display: block; width: 29px; height: 29px; object-fit: contain; }
+
+.sidebar-header {
+    margin-bottom: 23px;
+}
+
+.brand {
+    min-height: 34px;
+}
+
 .sidebar-action {
-    height: 42px; margin: 3px 0; padding: 0 12px;
+    height: 42px;
+    margin: 3px 0;
+    padding: 0 12px;
     border: 1px solid rgba(255,255,255,.055);
     border-radius: 10px;
     background: rgba(255,255,255,.035);
     color: rgba(255,255,255,.86);
 }
-.sidebar-action:hover { background: rgba(255,255,255,.105); }
+
+.sidebar-action:hover {
+    background: rgba(255,255,255,.105);
+}
+
 .sidebar-section {
-    margin: 25px 0 10px; padding: 0 9px;
+    margin: 25px 0 10px;
+    padding: 0 9px;
     color: rgba(255,255,255,.43);
-    font-size: 10px; font-weight: 600; letter-spacing: .13em;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .13em;
     text-transform: uppercase;
 }
+
 .search-box {
     margin-bottom: 10px;
     background: rgba(0,0,0,.16);
     border: 1px solid rgba(255,255,255,.07);
     border-radius: 9px;
 }
-.search-box:focus-within { background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.2); }
-.chat-item { height: 39px; margin: 3px 0; border: 1px solid transparent; border-radius: 9px; }
-.chat-item:hover, .chat-item.active {
+
+.search-box:focus-within {
+    background: rgba(0,0,0,.25);
+    border-color: rgba(255,255,255,.2);
+}
+
+.chat-item {
+    height: 39px;
+    margin: 3px 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+.chat-item:hover,
+.chat-item.active {
     background: rgba(255,255,255,.085);
     border-color: rgba(255,255,255,.055);
 }
+
 .main {
-    flex: 1; min-width: 0; height: 100%;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
     border: 1px solid rgba(255,255,255,.085);
     border-radius: 17px;
     overflow: hidden;
@@ -1416,6 +1453,7 @@ body {
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
 }
+
 .topbar {
     height: 58px;
     background: rgba(5,5,5,.12);
@@ -1423,39 +1461,70 @@ body {
     -webkit-backdrop-filter: blur(22px);
     backdrop-filter: blur(22px);
 }
-.conversation { background: transparent; }
-.input-area { background: linear-gradient(to bottom, transparent, rgba(5,5,5,.42) 45%); }
+
+.conversation {
+    background: transparent;
+}
+
+.input-area {
+    background: linear-gradient(to bottom, transparent, rgba(5,5,5,.42) 45%);
+}
+
 .input-box {
     background: rgba(255,255,255,.045);
     border-color: rgba(255,255,255,.12);
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
 }
-.input-box:focus-within { background: rgba(255,255,255,.065); border-color: rgba(255,255,255,.25); }
+
+.input-box:focus-within {
+    background: rgba(255,255,255,.065);
+    border-color: rgba(255,255,255,.25);
+}
+
 .suggestion {
     background: rgba(255,255,255,.03);
     border-color: rgba(255,255,255,.08);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
 }
+
 .menu, .modal, .toast {
     background: rgba(18,18,18,.78);
     -webkit-backdrop-filter: blur(28px) saturate(135%);
     backdrop-filter: blur(28px) saturate(135%);
 }
-/* There is deliberately no account/user profile area. */
-.sidebar-footer, .profile, .avatar, .profile-name { display: none !important; }
+
+/* No account/user profile area */
+
+.sidebar-footer,
+.profile,
+.avatar,
+.profile-name {
+    display: none !important;
+}
+
 @media (max-width: 720px) {
-    #app { gap: 0; padding: 0; }
+    #app {
+        gap: 0;
+        padding: 0;
+    }
+
     .sidebar {
-        position: fixed; inset: 8px auto 8px 8px;
-        width: min(285px, calc(100vw - 48px)); min-width: 0;
+        position: fixed;
+        inset: 8px auto 8px 8px;
+        width: min(285px, calc(100vw - 48px));
+        min-width: 0;
         border-radius: 17px;
         background: rgba(8,8,8,.68);
         -webkit-backdrop-filter: blur(48px) saturate(140%);
         backdrop-filter: blur(48px) saturate(140%);
     }
-    .main { border: 0; border-radius: 0; }
+
+    .main {
+        border: 0;
+        border-radius: 0;
+    }
 }
 
 </style>
@@ -1470,7 +1539,7 @@ body {
     <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-header">
-            <div class="brand"><img src="aicon.png" alt="" class="brand-icon"></div>
+            <div class="brand"></div>
             <button class="icon-button" onclick="closeSidebar()" title="Close sidebar">
                 <i class="fa-solid fa-angles-left"></i>
             </button>
@@ -1494,7 +1563,6 @@ body {
         </div>
 
         <div class="chat-list" id="chatList"></div>
-
 
     </aside>
 
@@ -1593,7 +1661,6 @@ body {
 <div class="menu" id="chatMenu">
     <button onclick="renameChat()"><i class="fa-solid fa-pen"></i> Rename</button>
     <button onclick="exportChat()"><i class="fa-solid fa-download"></i> Export chat</button>
-
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -1883,9 +1950,7 @@ function showTyping() {
 
     typing.innerHTML = `
         <div class="typing">
-            <span></span>
-            <span></span>
-            <span></span>
+            <div class="typing-spinner"></div>
             <span class="typing-label">Thinking</span>
         </div>
     `;
@@ -2323,8 +2388,6 @@ if (chats.length) {
 renderHistory();
 renderMessages();
 </script>
-
-<div class="toast" id="toast"></div>
 
 </body>
 </html>
