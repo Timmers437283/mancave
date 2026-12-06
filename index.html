@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ManCave</title>
+
     <style>
         * {
             margin: 0;
@@ -21,15 +22,86 @@
             font-family: Arial, sans-serif;
         }
 
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .caveman {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .caveman:hover {
+            transform: scale(1.05);
+        }
+
+        .caveman.pop {
+            animation: pop 0.4s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.4) rotate(-8deg); }
+            65% { transform: scale(0.9) rotate(5deg); }
+            100% { transform: scale(1); }
+        }
+
         h1 {
-            color: #ffffff;
+            color: white;
             font-size: 64px;
             font-weight: 800;
             letter-spacing: -2px;
+            display: flex;
+        }
+
+        h1 span {
+            display: inline-block;
+            cursor: default;
+            transition: transform 0.2s ease;
+        }
+
+        h1 span:hover {
+            transform: scale(1.3) translateY(-5px);
         }
     </style>
 </head>
+
 <body>
-    <h1>MANCAVE</h1>
+    <div class="container">
+        <img
+            src="Resources/caveman.png"
+            class="caveman"
+            id="caveman"
+            alt="ManCave caveman"
+        >
+
+        <h1>
+            <span>M</span><span>a</span><span>n</span><span>C</span><span>a</span><span>v</span><span>e</span>
+        </h1>
+    </div>
+
+    <script>
+        const caveman = document.getElementById("caveman");
+
+        caveman.addEventListener("click", () => {
+            caveman.classList.remove("pop");
+
+            void caveman.offsetWidth;
+
+            caveman.classList.add("pop");
+
+            setTimeout(() => {
+                caveman.classList.remove("pop");
+            }, 450);
+        });
+    </script>
 </body>
 </html>
