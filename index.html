@@ -2,133 +2,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ManCave</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ManCave</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            min-height: 100vh;
-            background: rgb(7, 7, 7);
-            font-family: Arial, sans-serif;
-            color: white;
-        }
+body {
+    min-height: 100vh;
+    background: rgb(7, 7, 7);
+    font-family: Arial, sans-serif;
+    color: white;
+}
 
-        .topbar {
-            width: 100%;
-            height: 64px;
-            background: rgb(5, 5, 5);
-            display: flex;
-            align-items: center;
-            padding: 0 24px;
-        }
+.topbar {
+    width: 100%;
+    height: 64px;
+    background: rgb(5, 5, 5);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+}
 
-        .logo {
-            height: 44px;
-            width: 44px;
-            object-fit: contain;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
+.logo {
+    height: 44px;
+    width: 44px;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
 
-        .nav {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-left: auto;
-            margin-right: 28px;
-        }
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: 28px;
+}
 
-        .nav-button {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #929292;
-            background: transparent;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: color 0.2s, background 0.2s;
-        }
+.nav-button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #929292;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color .2s, background .2s;
+}
 
-        .nav-button svg {
-            width: 20px;
-            height: 20px;
-        }
+.nav-button svg {
+    width: 20px;
+    height: 20px;
+}
 
-        .nav-button:hover {
-            color: white;
-            background: #171717;
-        }
+.nav-button:hover {
+    color: white;
+    background: #171717;
+}
 
-        .clock {
-            font-size: 14px;
-            font-weight: 500;
-            color: #999;
-            font-variant-numeric: tabular-nums;
-            flex-shrink: 0;
-        }
-    </style>
+.clock {
+    font-size: 14px;
+    font-weight: 500;
+    color: #999;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+/* Games */
+
+.games-container {
+    padding: 32px 24px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+}
+
+.game-card {
+    min-width: 0;
+    cursor: pointer;
+    perspective: 800px;
+    text-decoration: none;
+    color: white;
+}
+
+.game-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 25px;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+}
+
+.game-title {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #e5e5e5;
+}
+
+.game-card:hover .game-title {
+    color: white;
+}
+</style>
 </head>
 
 <body>
-    <header class="topbar">
-        <img src="Resources/caveman.png" class="logo" alt="ManCave">
 
-        <nav class="nav">
-            <button class="nav-button" title="Games" aria-label="Games">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5.636 5.636a9 9 0 0 1 13.397 .747l-5.619 5.617l5.619 5.617a9 9 0 1 1 -13.397 -11.981z"></path>
-                    <circle cx="11.5" cy="7.5" r="1" fill="currentColor"></circle>
-                </svg>
-            </button>
+<header class="topbar">
+    <img src="Resources/caveman.png" class="logo" alt="ManCave">
 
-            <button class="nav-button" title="AI" aria-label="AI">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path>
-                    <path d="M12 2v2"></path>
-                    <path d="M9 12v9"></path>
-                    <path d="M15 12v9"></path>
-                    <path d="M5 16l4 -2"></path>
-                    <path d="M15 14l4 2"></path>
-                    <path d="M9 18h6"></path>
-                    <path d="M10 8v.01"></path>
-                    <path d="M14 8v.01"></path>
-                </svg>
-            </button>
+    <nav class="nav">
+        <button class="nav-button" title="Games" aria-label="Games">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.636 5.636a9 9 0 0 1 13.397 .747l-5.619 5.617l5.619 5.617a9 9 0 1 1 -13.397 -11.981z"></path>
+                <circle cx="11.5" cy="7.5" r="1" fill="currentColor"></circle>
+            </svg>
+        </button>
 
-            <button class="nav-button" title="Settings" aria-label="Settings">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z"></path>
-                    <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path>
-                </svg>
-            </button>
-        </nav>
+        <button class="nav-button" title="AI" aria-label="AI">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path>
+                <path d="M12 2v2"></path>
+                <path d="M9 12v9"></path>
+                <path d="M15 12v9"></path>
+                <path d="M5 16l4 -2"></path>
+                <path d="M15 14l4 2"></path>
+                <path d="M9 18h6"></path>
+                <path d="M10 8v.01"></path>
+                <path d="M14 8v.01"></path>
+            </svg>
+        </button>
 
-        <div class="clock" id="clock"></div>
-    </header>
+        <button class="nav-button" title="Settings" aria-label="Settings">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z"></path>
+                <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path>
+            </svg>
+        </button>
+    </nav>
 
-    <script>
-        const clock = document.getElementById("clock");
+    <div class="clock" id="clock"></div>
+</header>
 
-        function updateClock() {
-            clock.textContent = new Intl.DateTimeFormat("en-US", {
-                hour: "numeric",
-                minute: "2-digit",
-                second: "2-digit"
-            }).format(new Date());
+<main class="games-container">
+    <div class="games-grid" id="gamesGrid"></div>
+</main>
+
+<script>
+const clock = document.getElementById("clock");
+
+function updateClock() {
+    clock.textContent = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit"
+    }).format(new Date());
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// Load games
+
+async function loadGames() {
+    const grid = document.getElementById("gamesGrid");
+
+    try {
+        const response = await fetch("games.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load games.json");
         }
 
-        updateClock();
-        setInterval(updateClock, 1000);
-    </script>
+        const data = await response.json();
+
+        data.games.forEach(game => {
+            const card = document.createElement("a");
+            card.className = "game-card";
+            card.href = game.url;
+
+            const cover = document.createElement("img");
+            cover.className = "game-cover";
+            cover.src = game.cover;
+            cover.alt = game.title;
+            cover.draggable = false;
+
+            const title = document.createElement("div");
+            title.className = "game-title";
+            title.textContent = game.title;
+
+            card.appendChild(cover);
+            card.appendChild(title);
+            grid.appendChild(card);
+
+            addTiltEffect(card, cover);
+        });
+
+    } catch (error) {
+        console.error("Error loading games:", error);
+    }
+}
+
+
+// 3D tilt effect
+
+function addTiltEffect(card, cover) {
+    card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateY = (0.5 - x) * 20;
+        const rotateX = (y - 0.5) * 20;
+
+        cover.style.transform =
+            `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        cover.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+}
+
+loadGames();
+</script>
+
 </body>
 </html>
