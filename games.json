@@ -1,9 +1,9 @@
 {
   "games": [
     {
-      "title": "Example Game",
-      "cover": "Games/example/example.png",
-      "url": "Games/example/index.html",
+      "title": "Cookie Clicker",
+      "cover": "Games/CC/icon.png",
+      "url": "Games/CC/index.html",
       "tags": ["Arcade", "Casual"]
     }
   ]
