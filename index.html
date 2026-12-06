@@ -15,35 +15,31 @@
 
         body {
             min-height: 100vh;
-            background: #0c0c0c;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: rgb(7, 7, 7);
             font-family: Arial, sans-serif;
+            color: white;
         }
 
-        .container {
+        .topbar {
+            width: 100%;
+            height: 64px;
+            background: rgb(5, 5, 5);
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 15px;
+            justify-content: space-between;
+            padding: 0 24px;
         }
 
-        .caveman {
-            width: 190px;
-            height: 190px;
+        .logo {
+            height: 44px;
+            width: 44px;
             object-fit: contain;
             cursor: pointer;
-            transition: transform 0.15s ease;
             user-select: none;
             -webkit-user-drag: none;
         }
 
-        .caveman:hover {
-            transform: scale(1.05);
-        }
-
-        .caveman.pop {
+        .logo.pop {
             animation: pop 0.4s ease;
         }
 
@@ -54,48 +50,46 @@
             100% { transform: scale(1); }
         }
 
-        h1 {
-            color: white;
-            font-size: 64px;
-            font-weight: 800;
-            letter-spacing: -2px;
-            display: flex;
-        }
-
-        h1 span {
-            display: inline-block;
-            cursor: default;
-            transition: transform 0.2s ease;
-        }
-
-        h1 span:hover {
-            transform: scale(1.3) translateY(-5px);
+        .clock {
+            font-size: 14px;
+            font-weight: 500;
+            color: #999;
+            font-variant-numeric: tabular-nums;
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
+
+    <header class="topbar">
         <img
             src="Resources/caveman.png"
-            class="caveman"
+            class="logo"
             id="caveman"
-            alt="ManCave caveman"
+            alt="ManCave"
         >
 
-        <h1>
-            <span>M</span><span>a</span><span>n</span><span>C</span><span>a</span><span>v</span><span>e</span>
-        </h1>
-    </div>
+        <div class="clock" id="clock"></div>
+    </header>
 
     <script>
         const caveman = document.getElementById("caveman");
+        const clock = document.getElementById("clock");
+
+        function updateClock() {
+            clock.textContent = new Intl.DateTimeFormat("en-US", {
+                hour: "numeric",
+                minute: "2-digit",
+                second: "2-digit"
+            }).format(new Date());
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
 
         caveman.addEventListener("click", () => {
             caveman.classList.remove("pop");
-
             void caveman.offsetWidth;
-
             caveman.classList.add("pop");
 
             setTimeout(() => {
@@ -103,5 +97,6 @@
             }, 450);
         });
     </script>
+
 </body>
 </html>
