@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#020202">
 <title> </title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
 }
 
 :root {
-    --bg: #050505;
+    --bg: rgb(2, 2, 2);
     --text: #fff;
     --muted: rgba(255,255,255,.5);
     --border: rgba(255,255,255,.09);
@@ -38,10 +38,7 @@ html, body {
 }
 
 body {
-    background:
-      radial-gradient(ellipse at 78% 12%, rgba(255,255,255,.05), transparent 42%),
-      radial-gradient(ellipse at 22% 88%, rgba(255,255,255,.03), transparent 38%),
-      var(--bg);
+    background: var(--bg);
     color: var(--text);
     font-family: Inter, sans-serif;
     font-size: 14px;
@@ -85,8 +82,6 @@ button {
     overflow: hidden;
     border-right: 1px solid var(--border);
     background: rgba(255,255,255,.025);
-    -webkit-backdrop-filter: blur(42px) saturate(135%);
-    backdrop-filter: blur(42px) saturate(135%);
     z-index: 20;
     transition: width .24s ease, min-width .24s ease, border-color .24s ease;
 }
@@ -329,9 +324,7 @@ button {
     justify-content: space-between;
     padding: 0 14px;
     border-bottom: 1px solid var(--border);
-    background: rgba(5,5,5,.12);
-    -webkit-backdrop-filter: blur(22px);
-    backdrop-filter: blur(22px);
+    background: var(--bg);
     z-index: 5;
 }
 
@@ -653,7 +646,7 @@ button {
     right: 0;
     z-index: 3;
     padding: 25px 24px 15px;
-    background: linear-gradient(to bottom, transparent, rgba(5,5,5,.85) 45%);
+    background: linear-gradient(to bottom, transparent, rgb(2, 2, 2) 45%);
     pointer-events: none;
 }
 
@@ -670,16 +663,14 @@ button {
     align-items: flex-end;
     gap: 10px;
     padding: 11px 12px 11px 19px;
-    background: rgba(255,255,255,.055);
+    background: rgb(14, 14, 14);
     border: 1px solid rgba(255,255,255,.14);
     border-radius: 17px;
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
     transition: border-color .15s, background .15s;
 }
 
 .input-box:focus-within {
-    background: rgba(255,255,255,.07);
+    background: rgb(17, 17, 17);
     border-color: rgba(255,255,255,.3);
 }
 
@@ -758,10 +749,8 @@ button {
     opacity: 0;
     pointer-events: none;
     border-radius: 50%;
-    background: rgba(25,25,25,.85);
+    background: rgb(22, 22, 22);
     border: 1px solid rgba(255,255,255,.18);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
     z-index: 4;
     transition: .18s;
 }
@@ -782,9 +771,7 @@ button {
     min-width: 175px;
     padding: 5px;
     display: none;
-    background: rgba(18,18,18,.85);
-    -webkit-backdrop-filter: blur(28px) saturate(135%);
-    backdrop-filter: blur(28px) saturate(135%);
+    background: rgb(14, 14, 14);
     border: 1px solid rgba(255,255,255,.14);
     border-radius: 10px;
     box-shadow: 0 12px 40px rgba(0,0,0,.55);
@@ -829,7 +816,6 @@ button {
     justify-content: center;
     padding: 20px;
     background: #000a;
-    backdrop-filter: blur(5px);
 }
 
 .modal-backdrop.open { display: flex; }
@@ -838,9 +824,7 @@ button {
     width: 100%;
     max-width: 390px;
     padding: 22px;
-    background: rgba(12,12,12,.85);
-    -webkit-backdrop-filter: blur(28px);
-    backdrop-filter: blur(28px);
+    background: rgb(14, 14, 14);
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 15px;
     box-shadow: 0 20px 70px #0009;
@@ -903,9 +887,7 @@ button {
     padding: 10px 15px;
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 9px;
-    background: rgba(18,18,18,.85);
-    -webkit-backdrop-filter: blur(28px);
-    backdrop-filter: blur(28px);
+    background: rgb(14, 14, 14);
     color: #eee;
     font-size: 12px;
     transition: .2s;
@@ -944,7 +926,7 @@ button {
         width: min(285px, calc(100vw - 48px));
         min-width: 0;
         border-right-color: var(--border);
-        background: rgba(8,8,8,.88);
+        background: rgb(8, 8, 8);
         transform: translateX(-100%);
         pointer-events: auto;
         transition: transform .22s ease;
