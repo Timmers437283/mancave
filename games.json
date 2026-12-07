@@ -125,6 +125,12 @@
       "cover": "Games/ABR/icon.png",
       "url": "Games/ABR/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "A Dance of Fire and Ice",
+      "cover": "Games/ADOFAI/icon.png",
+      "url": "Games/ADOFAI/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
