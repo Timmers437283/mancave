@@ -107,6 +107,12 @@
       "cover": "Games/AB2/icon.png",
       "url": "Games/AB2/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Angry Birds Star Wars: Web-port",
+      "cover": "Games/ABSW/icon.png",
+      "url": "Games/ABSW/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
