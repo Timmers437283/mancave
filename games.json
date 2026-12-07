@@ -119,6 +119,12 @@
       "cover": "Games/ABSW2/icon.png",
       "url": "Games/ABSW2/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Angry Birds Rio: Web-port",
+      "cover": "Games/ABR/icon.png",
+      "url": "Games/ABR/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
