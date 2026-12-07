@@ -98,6 +98,68 @@ body {
     pointer-events: none;
 }
 
+/* Search + sort (middle of top bar) */
+
+.game-controls {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar.in-game .game-controls {
+    display: none;
+}
+
+.game-search,
+.game-sort {
+    height: 38px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #e5e5e5;
+    background: #121212;
+    border: 1px solid #222;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color .2s, background .2s;
+}
+
+.game-search {
+    width: 280px;
+    padding: 0 14px;
+}
+
+.game-search::placeholder {
+    color: #707070;
+}
+
+.game-sort {
+    padding: 0 10px;
+    cursor: pointer;
+}
+
+.game-search:focus,
+.game-sort:focus {
+    border-color: #4a4a4a;
+    background: #171717;
+}
+
+.game-sort option {
+    background: #121212;
+    color: #e5e5e5;
+}
+
+.no-results {
+    display: none;
+    padding: 40px 0;
+    text-align: center;
+    color: #777;
+    font-size: 15px;
+}
+
 /* Game library */
 
 .games-container {
@@ -185,6 +247,42 @@ body {
     background: #080808;
 }
 
+@media (max-width: 900px) {
+    .clock {
+        display: none;
+    }
+
+    .nav {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    /* Not enough room to truly center, so fill the space between logo and nav */
+    .game-controls {
+        position: static;
+        transform: none;
+        flex: 1;
+        min-width: 0;
+        margin: 0 10px;
+    }
+
+    .game-search {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        padding: 0 10px;
+    }
+
+    .game-sort {
+        padding: 0 6px;
+    }
+
+    .nav {
+        margin-left: 0;
+    }
+}
+
 @media (max-width: 600px) {
     .games-grid {
         grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -199,10 +297,6 @@ body {
         padding: 0 16px;
     }
 
-    .nav {
-        margin-right: 14px;
-    }
-
     .game-bar-title {
         max-width: 30%;
         font-size: 13px;
@@ -213,10 +307,18 @@ body {
 
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
     <img src="Resources/caveman.png" class="logo" alt="mancave">
 
     <div class="game-bar-title" id="gameBarTitle"></div>
+
+    <div class="game-controls">
+        <input type="search" class="game-search" id="gameSearch" placeholder="Search games" aria-label="Search games" autocomplete="off">
+        <select class="game-sort" id="gameSort" aria-label="Sort games">
+            <option value="random">Random</option>
+            <option value="az">A-Z</option>
+        </select>
+    </div>
 
     <nav class="nav">
         <button class="nav-button" title="Games" aria-label="Games" onclick="closeGame()">
@@ -253,6 +355,7 @@ body {
 
 <main class="games-container">
     <div class="games-grid" id="gamesGrid"></div>
+    <div class="no-results" id="noResults">No games found.</div>
 </main>
 
 <div class="game-player" id="gamePlayer">
@@ -261,10 +364,17 @@ body {
 
 <script>
 const clock = document.getElementById("clock");
+const topbar = document.getElementById("topbar");
 const gamesGrid = document.getElementById("gamesGrid");
 const gamePlayer = document.getElementById("gamePlayer");
 const gameFrame = document.getElementById("gameFrame");
 const gameBarTitle = document.getElementById("gameBarTitle");
+const gameSearch = document.getElementById("gameSearch");
+const gameSort = document.getElementById("gameSort");
+const noResults = document.getElementById("noResults");
+
+let allGames = [];
+let randomOrder = [];
 
 function updateClock() {
     clock.textContent = new Intl.DateTimeFormat("en-US", {
@@ -301,35 +411,64 @@ async function loadGames() {
         }
 
         const data = await response.json();
-        const games = shuffleGames([...data.games]);
+        allGames = [...data.games];
+        randomOrder = shuffleGames([...allGames]);
 
-        games.forEach(game => {
-            const card = document.createElement("div");
-            card.className = "game-card";
-
-            const cover = document.createElement("img");
-            cover.className = "game-cover";
-            cover.src = game.cover;
-            cover.alt = game.title;
-            cover.draggable = false;
-
-            const name = document.createElement("div");
-            name.className = "game-name";
-            name.textContent = game.title;
-
-            card.appendChild(cover);
-            card.appendChild(name);
-            gamesGrid.appendChild(card);
-
-            card.addEventListener("click", () => openGame(game));
-
-            addTiltEffect(card, cover);
-        });
+        renderGames();
 
     } catch (error) {
         console.error("Error loading games:", error);
     }
 }
+
+
+// Draw the grid based on the current search + sort
+
+function renderGames() {
+    const term = gameSearch.value.trim().toLowerCase();
+
+    let games = gameSort.value === "az"
+        ? [...allGames].sort((a, b) => a.title.localeCompare(b.title))
+        : randomOrder;
+
+    games = games.filter(game => game.title.toLowerCase().includes(term));
+
+    gamesGrid.innerHTML = "";
+    noResults.style.display = games.length === 0 && allGames.length > 0 ? "block" : "none";
+
+    games.forEach(game => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+
+        const cover = document.createElement("img");
+        cover.className = "game-cover";
+        cover.src = game.cover;
+        cover.alt = game.title;
+        cover.draggable = false;
+
+        const name = document.createElement("div");
+        name.className = "game-name";
+        name.textContent = game.title;
+
+        card.appendChild(cover);
+        card.appendChild(name);
+        gamesGrid.appendChild(card);
+
+        card.addEventListener("click", () => openGame(game));
+
+        addTiltEffect(card, cover);
+    });
+}
+
+gameSearch.addEventListener("input", renderGames);
+
+gameSort.addEventListener("change", () => {
+    // Pick Random again = fresh shuffle
+    if (gameSort.value === "random") {
+        randomOrder = shuffleGames([...allGames]);
+    }
+    renderGames();
+});
 
 
 // Mouse tilt
@@ -360,6 +499,7 @@ function openGame(game) {
     gameFrame.src = game.url;
     gameBarTitle.textContent = game.title;
     gamePlayer.classList.add("active");
+    topbar.classList.add("in-game");
 }
 
 
@@ -369,6 +509,7 @@ function openAI() {
     gameFrame.src = "Resources/ai.html";
     gameBarTitle.textContent = "AI";
     gamePlayer.classList.add("active");
+    topbar.classList.add("in-game");
 }
 
 
@@ -378,6 +519,7 @@ function closeGame() {
     if (!gamePlayer.classList.contains("active")) return;
 
     gamePlayer.classList.remove("active");
+    topbar.classList.remove("in-game");
     gameBarTitle.textContent = "";
     gameFrame.src = "about:blank";
 }
