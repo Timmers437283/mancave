@@ -26,11 +26,15 @@ body {
 }
 
 .topbar {
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
     z-index: 10;
     width: 100%;
     height: 64px;
-    background: rgb(5, 5, 5);
+    background: rgba(5, 5, 5, 0.85);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
     padding: 0 24px;
@@ -289,7 +293,7 @@ body {
 /* Game library */
 
 .games-container {
-    padding: 32px 24px;
+    padding: 96px 24px 32px;
 }
 
 .games-grid {
@@ -416,7 +420,7 @@ body {
     }
 
     .games-container {
-        padding: 20px 16px;
+        padding: 84px 16px 20px;
     }
 
     .topbar {
@@ -526,6 +530,7 @@ const noResults = document.getElementById("noResults");
 
 let allGames = [];
 let randomOrder = [];
+let currentTab = "games";
 
 function updateClock() {
     clock.textContent = new Intl.DateTimeFormat("en-US", {
@@ -574,8 +579,11 @@ async function loadGames() {
 
 
 // Draw the grid based on the current search + sort
+// (only draws while the Games tab is open)
 
 function renderGames() {
+    if (currentTab !== "games") return;
+
     const term = gameSearch.value.trim().toLowerCase();
 
     let games = sortMode === "az"
@@ -692,17 +700,21 @@ function openGame(game) {
 }
 
 
-// Open AI page
+// Open AI page (removes the games from the page)
 
 function openAI() {
+    currentTab = "ai";
+    gamesGrid.innerHTML = "";
+    noResults.style.display = "none";
+
     gameFrame.src = "Resources/ai.html";
-    gameBarTitle.textContent = "AI";
+    gameBarTitle.textContent = "";
     gamePlayer.classList.add("active");
     topbar.classList.add("in-game");
 }
 
 
-// Close game
+// Close game / go back to the Games tab
 
 function closeGame() {
     if (!gamePlayer.classList.contains("active")) return;
@@ -711,6 +723,9 @@ function closeGame() {
     topbar.classList.remove("in-game");
     gameBarTitle.textContent = "";
     gameFrame.src = "about:blank";
+
+    currentTab = "games";
+    renderGames();
 }
 
 loadGames();
