@@ -131,6 +131,12 @@
       "cover": "Games/ADOFAI/icon.png",
       "url": "Games/ADOFAI/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Bloons TD6",
+      "cover": "Games/BTD6/icon.png",
+      "url": "Games/BTD6/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
