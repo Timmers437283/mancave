@@ -40,6 +40,16 @@ body {
     padding: 0 24px;
 }
 
+.topbar.in-game {
+    background: rgb(5, 5, 5);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body.in-game .games-container {
+    visibility: hidden;
+}
+
 .logo {
     height: 44px;
     width: 44px;
@@ -697,6 +707,7 @@ function openGame(game) {
     gameBarTitle.textContent = game.title;
     gamePlayer.classList.add("active");
     topbar.classList.add("in-game");
+    document.body.classList.add("in-game");
 }
 
 
@@ -711,6 +722,7 @@ function openAI() {
     gameBarTitle.textContent = "";
     gamePlayer.classList.add("active");
     topbar.classList.add("in-game");
+    document.body.classList.add("in-game");
 }
 
 
@@ -721,6 +733,7 @@ function closeGame() {
 
     gamePlayer.classList.remove("active");
     topbar.classList.remove("in-game");
+    document.body.classList.remove("in-game");
     gameBarTitle.textContent = "";
     gameFrame.src = "about:blank";
 
