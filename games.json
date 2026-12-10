@@ -173,6 +173,12 @@
       "cover": "Games/BMD/icon.png",
       "url": "Games/BMD/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Bad Monday!",
+      "cover": "Games/BM/icon.png",
+      "url": "Games/BM/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
