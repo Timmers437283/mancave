@@ -185,6 +185,12 @@
       "cover": "Games/BP/icon.png",
       "url": "Games/BP/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Bad Piggies: Web-port",
+      "cover": "Games/bap/icon.png",
+      "url": "Games/bap/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
