@@ -167,6 +167,12 @@
       "cover": "Games/AOC/icon.png",
       "url": "Games/AOC/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Bacon May Die!",
+      "cover": "Games/BMD/icon.png",
+      "url": "Games/BMD/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
