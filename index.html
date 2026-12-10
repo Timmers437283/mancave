@@ -325,15 +325,20 @@ body.in-game .games-container {
     z-index: 2;
 }
 
+/* This wrapper is what tilts, so the cover, gradient and name all move together */
+.game-tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.08s ease-out;
+    will-change: transform;
+}
+
 .game-cover {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 25px;
-    transform-style: preserve-3d;
-    transition: transform 0.08s ease-out;
-    will-change: transform;
     user-select: none;
     -webkit-user-drag: none;
 }
@@ -609,6 +614,10 @@ function renderGames() {
         const card = document.createElement("div");
         card.className = "game-card";
 
+        // Wrapper that holds the cover + gradient/name so they tilt as one piece
+        const tilt = document.createElement("div");
+        tilt.className = "game-tilt";
+
         const cover = document.createElement("img");
         cover.className = "game-cover";
         cover.src = game.cover;
@@ -619,13 +628,14 @@ function renderGames() {
         name.className = "game-name";
         name.textContent = game.title;
 
-        card.appendChild(cover);
-        card.appendChild(name);
+        tilt.appendChild(cover);
+        tilt.appendChild(name);
+        card.appendChild(tilt);
         gamesGrid.appendChild(card);
 
         card.addEventListener("click", () => openGame(game));
 
-        addTiltEffect(card, cover);
+        addTiltEffect(card, tilt);
     });
 }
 
@@ -678,9 +688,9 @@ document.addEventListener("keydown", event => {
 });
 
 
-// Mouse tilt
+// Mouse tilt (applied to the wrapper so the gradient and name follow the image)
 
-function addTiltEffect(card, cover) {
+function addTiltEffect(card, tilt) {
     card.addEventListener("mousemove", event => {
         const rect = card.getBoundingClientRect();
 
@@ -690,12 +700,12 @@ function addTiltEffect(card, cover) {
         const rotateY = (x - 0.5) * 20;
         const rotateX = (0.5 - y) * 20;
 
-        cover.style.transform =
+        tilt.style.transform =
             `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     });
 
     card.addEventListener("mouseleave", () => {
-        cover.style.transform = "rotateX(0deg) rotateY(0deg)";
+        tilt.style.transform = "rotateX(0deg) rotateY(0deg)";
     });
 }
 
