@@ -127,15 +127,21 @@
       "tags": ["Arcade", "Casual"]
     },
     {
-      "title": "A Dance of Fire and Ice",
+      "title": "A Dance of Fire and Ice: Web-port",
       "cover": "Games/ADOFAI/icon.png",
       "url": "Games/ADOFAI/index.html",
       "tags": ["Arcade", "Casual"]
     },
     {
-      "title": "Bloons TD6",
+      "title": "Bloons TD6: Web-port",
       "cover": "Games/BTD6/icon.png",
       "url": "Games/BTD6/index.html",
+      "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "A Dark Room",
+      "cover": "Games/ADR/icon.png",
+      "url": "Games/ADR/index.html",
       "tags": ["Arcade", "Casual"]
     }
   ]
