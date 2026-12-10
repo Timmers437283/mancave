@@ -197,6 +197,12 @@
       "cover": "Games/BB/icon.png",
       "url": "Games/BB/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Deep Dive Community / Krillion",
+      "cover": "Games/KR/icon.png",
+      "url": "Games/KR/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
