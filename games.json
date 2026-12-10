@@ -191,6 +191,12 @@
       "cover": "Games/bap/icon.png",
       "url": "Games/bap/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Baldi's Basics: Web-port",
+      "cover": "Games/BB/icon.png",
+      "url": "Games/BB/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
