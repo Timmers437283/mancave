@@ -155,6 +155,12 @@
       "cover": "Games/AN/icon.png",
       "url": "Games/AN/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Adventure Capitalist",
+      "cover": "Games/AC/icon.png",
+      "url": "Games/AC/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
