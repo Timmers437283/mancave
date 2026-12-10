@@ -179,6 +179,12 @@
       "cover": "Games/BM/icon.png",
       "url": "Games/BM/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Bad Parenting: Web-port",
+      "cover": "Games/BP/icon.png",
+      "url": "Games/BP/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
