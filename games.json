@@ -143,6 +143,12 @@
       "cover": "Games/ADR/icon.png",
       "url": "Games/ADR/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "A Day in the Office",
+      "cover": "Games/ADITO/icon.png",
+      "url": "Games/ADITO/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
