@@ -149,6 +149,12 @@
       "cover": "Games/ADITO/icon.png",
       "url": "Games/ADITO/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Advent Neon",
+      "cover": "Games/AN/icon.png",
+      "url": "Games/AN/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
