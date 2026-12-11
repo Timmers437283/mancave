@@ -203,6 +203,12 @@
       "cover": "Games/KR/icon.png",
       "url": "Games/KR/index.html",
       "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Five Nights at Freddy's",
+      "cover": "Games/FNAF/icon.png",
+      "url": "Games/FNAF/index.html",
+      "tags": ["Arcade", "Casual"]
     }
   ]
 }
