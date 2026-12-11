@@ -209,6 +209,18 @@
       "cover": "Games/FNAF/icon.png",
       "url": "Games/FNAF/index.html",
       "tags": ["Arcade", "Casual"]
-    }
+    },
+    {
+      "title": "Five Nights at Freddy's 2",
+      "cover": "Games/FNAF2/icon.png",
+      "url": "Games/FNAF2/index.html",
+      "tags": ["Arcade", "Casual"]
+    },
+    {
+      "title": "Five Nights at Freddy's 3",
+      "cover": "Games/FNAF3/icon.png",
+      "url": "Games/FNAF3/index.html",
+      "tags": ["Arcade", "Casual"]
+     }
   ]
 }
