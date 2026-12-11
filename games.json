@@ -221,6 +221,18 @@
       "cover": "Games/FNAF3/icon.png",
       "url": "Games/FNAF3/index.html",
       "tags": ["Arcade", "Casual"]
-     }
+     },
+    {
+      "title": "Five Nights at Freddy's 4",
+      "cover": "Games/FNAF4/icon.png",
+      "url": "Games/FNAF4/index.html",
+      "tags": ["Arcade", "Casual"]
+     },
+    {
+      "title": "Five Nights at Freddy's 4 Halloween",
+      "cover": "Games/FNAF4H/icon.png",
+      "url": "Games/FNAF4H/index.html",
+      "tags": ["Arcade", "Casual"]
+     },
   ]
 }
