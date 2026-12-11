@@ -240,10 +240,16 @@
       "url": "Games/FNAFPS/index.html",
       "tags": ["Arcade", "Casual"]
      },
-    {
+     {
       "title": "Five Nights at Freddy's Ultimate Custom Night",
       "cover": "Games/FNAFUCN/icon.png",
       "url": "Games/FNAFUCN/index.html",
+      "tags": ["Arcade", "Casual"]
+     },
+    {
+      "title": "Five Nights at Freddy's Sister Location",
+      "cover": "Games/FNAFSL/icon.png",
+      "url": "Games/FNAFSL/index.html",
       "tags": ["Arcade", "Casual"]
      }
   ]
