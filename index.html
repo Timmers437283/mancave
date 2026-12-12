@@ -1,758 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>mancave</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus</title>
+<link rel="icon" href="Resources/favicon.ico">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  html, body { margin: 0; height: 100%; overflow: hidden; background: rgb(5, 5, 5); }
+  #backdrop { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  #backdrop { filter: blur(var(--bg-blur, 5px)); transform: scale(1.03); }
+  #center { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #logo { width: min(26vw, 280px); max-height: 17vh; object-fit: contain; transform: translateY(18px); pointer-events: none; user-select: none; }
+  #nav { display: flex; align-items: center; gap: clamp(4px, 0.8vw, 8px); margin-top: -28px; }
+  #nav button { display: block; line-height: 0; border-radius: 12px; background: none; border: none; padding: 0; margin: 0; cursor: pointer; perspective: 400px; transition: transform .2s ease; }
+  #nav button:hover, #nav button:focus-visible { transform: scale(1.04); outline: none; }
+  /* The svg is what tilts */
+  #nav svg { display: block; width: clamp(28px, 3.4vw, 38px); height: clamp(28px, 3.4vw, 38px); stroke-width: 1.4; transform-style: preserve-3d; transition: transform .08s ease-out; will-change: transform; }
 
-html, body {
-    width: 100%;
-    min-height: 100%;
-    background: rgb(7, 7, 7);
-    font-family: Arial, sans-serif;
-    color: white;
-    overflow-x: hidden;
-}
+  /* ---------- Settings ---------- */
+  #settings { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; font-family: system-ui, Arial, sans-serif; color: #e8e8e8; visibility: hidden; transition: visibility 0s linear .22s; }
+  #settings.open { visibility: visible; transition-delay: 0s; }
+  .s-layer { opacity: 0; transition: opacity .22s ease; }
+  #settings.open .s-layer { opacity: 1; }
+  #settings-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .15); }
+  #settings-win { position: relative; display: flex; overflow: hidden; width: min(800px, 92vw); height: min(500px, 78vh); border-radius: 20px; border: 1px solid rgba(255, 255, 255, .09); transform: scale(.96); transition: transform .22s ease; }
+  #settings.open #settings-win { transform: none; }
+  #settings-blur { position: absolute; inset: 0; background: rgba(0, 0, 0, .22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  #settings-side { position: relative; z-index: 1; width: 170px; flex-shrink: 0; box-sizing: border-box; padding: 22px 10px; display: flex; flex-direction: column; gap: 4px; background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(36px); backdrop-filter: blur(36px); border-right: 1px solid rgba(255, 255, 255, .06); }
+  #settings-side h2 { margin: 0 0 14px 12px; font-size: 18px; font-weight: 600; color: #fff; }
+  .s-tab { text-align: left; font: inherit; font-size: 15px; color: #a9a9a9; background: none; border: none; border-radius: 10px; padding: 11px 12px; cursor: pointer; transition: background .15s, color .15s; }
+  .s-tab:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+  .s-tab.active { background: rgba(255, 255, 255, .12); color: #fff; }
+  #settings-main { position: relative; z-index: 1; flex: 1; min-width: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 26px 26px; }
+  .s-panel { display: none; max-width: 980px; }
+  .s-panel.active { display: block; }
+  .s-panel h3 { margin: 0 0 18px; font-size: 20px; font-weight: 600; color: #fff; }
+  #settings-close { position: absolute; top: 12px; right: 14px; z-index: 2; width: 34px; height: 34px; border: none; border-radius: 10px; background: rgba(255, 255, 255, .08); color: #d0d0d0; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: 0; transition: opacity .22s ease, background .15s, color .15s; }
+  #settings.open #settings-close { opacity: 1; }
+  #settings-close:hover { background: rgba(255, 255, 255, .16); color: #fff; }
 
-body {
-    min-height: 100vh;
-}
+  /* Backgrounds */
+  #bg-current { text-align: center; font-size: 16px; font-weight: 600; color: #cfcfcf; margin: -6px 0 20px; }
+  #bg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .bg-card { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; overflow: hidden; }
+  .bg-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; pointer-events: none; }
+  .bg-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+  .bg-title { font-size: 15px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .s-btn { font: inherit; font-size: 13px; font-weight: 600; color: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; flex-shrink: 0; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); transition: background .15s; }
+  .s-btn:hover { background: rgba(255, 255, 255, .2); }
+  .s-btn[disabled] { background: rgba(255, 255, 255, .92); color: #050505; border-color: transparent; cursor: default; }
+  .s-empty { color: #8a8a8a; font-size: 15px; }
 
-.topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 10;
-    width: 100%;
-    height: 64px;
-    background: rgba(5, 5, 5, 0.85);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    padding: 0 24px;
-}
+  /* Rows (sound, display) */
+  .s-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: 15px; }
+  .s-row .s-ctl { display: flex; align-items: center; gap: 12px; }
+  .s-row output { min-width: 38px; text-align: right; color: #9a9a9a; font-variant-numeric: tabular-nums; }
+  .s-row input[type=range] { width: 180px; accent-color: #fff; }
 
-.topbar.in-game {
-    background: rgb(5, 5, 5);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-}
-
-body.in-game .games-container {
-    visibility: hidden;
-}
-
-.logo {
-    height: 44px;
-    width: 44px;
-    object-fit: contain;
-    user-select: none;
-    -webkit-user-drag: none;
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-    margin-right: 28px;
-}
-
-.nav-button {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #929292;
-    background: transparent;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: color .2s, background .2s;
-}
-
-.nav-button svg {
-    width: 20px;
-    height: 20px;
-}
-
-.nav-button:hover {
-    color: white;
-    background: #171717;
-}
-
-.clock {
-    font-size: 14px;
-    font-weight: 500;
-    color: #999;
-    font-variant-numeric: tabular-nums;
-    flex-shrink: 0;
-}
-
-.game-bar-title {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: 40%;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 15px;
-    font-weight: 500;
-    color: #e5e5e5;
-    pointer-events: none;
-}
-
-/* Search + sort (middle of top bar) */
-
-.game-controls {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.topbar.in-game .game-controls {
-    display: none;
-}
-
-.search-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 320px;
-    height: 40px;
-    padding: 0 8px 0 14px;
-    background: #0f0f0f;
-    border: 1px solid #1f1f1f;
-    border-radius: 8px;
-    color: #777;
-    cursor: text;
-    transition: border-color .2s, background .2s, box-shadow .2s, color .2s;
-}
-
-.search-wrap:hover {
-    border-color: #2c2c2c;
-}
-
-.search-wrap:focus-within {
-    background: #131313;
-    border-color: #4a4a4a;
-    color: #cfcfcf;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05);
-}
-
-.search-icon {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-}
-
-.game-search {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-family: inherit;
-    font-size: 14px;
-    color: #f0f0f0;
-}
-
-.game-search::placeholder {
-    color: #6b6b6b;
-}
-
-.game-search::-webkit-search-cancel-button,
-.game-search::-webkit-search-decoration {
-    -webkit-appearance: none;
-    display: none;
-}
-
-.search-clear {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: #1f1f1f;
-    color: #9a9a9a;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background .2s, color .2s;
-}
-
-.search-clear.visible {
-    display: flex;
-}
-
-.search-clear:hover {
-    background: #2e2e2e;
-    color: white;
-}
-
-.search-clear svg {
-    width: 12px;
-    height: 12px;
-}
-
-/* Sort dropdown */
-
-.sort {
-    position: relative;
-}
-
-.sort-btn {
-    height: 40px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 16px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    color: #d6d6d6;
-    background: #0f0f0f;
-    border: 1px solid #1f1f1f;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: border-color .2s, background .2s, box-shadow .2s;
-}
-
-.sort-btn:hover {
-    border-color: #2c2c2c;
-    background: #131313;
-}
-
-.sort.open .sort-btn,
-.sort-btn:focus-visible {
-    outline: none;
-    background: #131313;
-    border-color: #4a4a4a;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05);
-}
-
-.sort-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    min-width: 170px;
-    padding: 6px;
-    list-style: none;
-    background: #101010;
-    border: 1px solid #242424;
-    border-radius: 10px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px) scale(0.98);
-    transform-origin: top right;
-    transition: opacity .15s, transform .15s, visibility .15s;
-}
-
-.sort.open .sort-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-}
-
-.sort-option {
-    display: flex;
-    align-items: center;
-    padding: 10px 12px;
-    font-size: 14px;
-    color: #a8a8a8;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background .15s, color .15s;
-}
-
-.sort-option:hover {
-    background: #1a1a1a;
-    color: white;
-}
-
-.sort-option.selected {
-    color: white;
-    background: #1c1c1c;
-}
-
-.no-results {
-    display: none;
-    padding: 60px 0;
-    text-align: center;
-    color: #777;
-    font-size: 15px;
-}
-
-/* Game library */
-
-.games-container {
-    padding: 96px 24px 32px;
-}
-
-.games-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 24px;
-}
-
-.game-card {
-    position: relative;
-    min-width: 0;
-    cursor: pointer;
-    perspective: 800px;
-    transition: transform 0.2s ease;
-}
-
-.game-card:hover {
-    transform: scale(1.06);
-    z-index: 2;
-}
-
-/* This wrapper is what tilts, so the cover, gradient and name all move together */
-.game-tilt {
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.08s ease-out;
-    will-change: transform;
-}
-
-.game-cover {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 25px;
-    user-select: none;
-    -webkit-user-drag: none;
-}
-
-.game-name {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    padding: 14px;
-    border-radius: 25px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 55%);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.2;
-    color: white;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-}
-
-.game-card:hover .game-name {
-    opacity: 1;
-}
-
-/* Game player */
-
-.game-player {
-    position: fixed;
-    z-index: 5;
-    top: 64px;
-    left: 0;
-    width: 100%;
-    height: calc(100vh - 64px);
-    background: #080808;
-    overflow: hidden;
-    display: none;
-}
-
-.game-player.active {
-    display: block;
-}
-
-.game-player iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-    background: #080808;
-}
-
-@media (max-width: 900px) {
-    .clock {
-        display: none;
-    }
-
-    .nav {
-        margin-right: 0;
-    }
-}
-
-@media (max-width: 700px) {
-    /* Not enough room to truly center, so fill the space between logo and nav */
-    .game-controls {
-        position: static;
-        transform: none;
-        flex: 1;
-        min-width: 0;
-        margin: 0 10px;
-        gap: 8px;
-    }
-
-    .search-wrap {
-        width: auto;
-        flex: 1;
-        min-width: 0;
-    }
-
-    .sort-btn {
-        padding: 0 12px;
-    }
-
-    .nav {
-        margin-left: 0;
-    }
-}
-
-@media (max-width: 600px) {
-    .games-grid {
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-        gap: 16px;
-    }
-
-    .games-container {
-        padding: 84px 16px 20px;
-    }
-
-    .topbar {
-        padding: 0 16px;
-    }
-
-    .game-bar-title {
-        max-width: 30%;
-        font-size: 13px;
-    }
-}
+  @media (max-width: 640px) {
+    #settings-side { width: 120px; padding: 20px 6px; }
+    #settings-main { padding: 24px 14px 28px; }
+    .s-row input[type=range] { width: 110px; }
+  }
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgba(255,255,255,.4); }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; } }
 </style>
 </head>
-
 <body>
-
-<header class="topbar" id="topbar">
-    <img src="Resources/caveman.png" class="logo" alt="mancave">
-
-    <div class="game-bar-title" id="gameBarTitle"></div>
-
-    <div class="game-controls">
-        <label class="search-wrap">
-            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-3.5 -3.5"></path>
-            </svg>
-            <input type="search" class="game-search" id="gameSearch" placeholder="Search games" aria-label="Search games" autocomplete="off" spellcheck="false">
-            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-            </button>
-        </label>
-
-        <div class="sort" id="sortDropdown">
-            <button type="button" class="sort-btn" id="sortBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort games">
-                <span class="sort-label" id="sortLabel">Random</span>
-            </button>
-
-            <ul class="sort-menu" id="sortMenu" role="listbox">
-                <li class="sort-option selected" role="option" data-value="random">
-                    Random
-                </li>
-                <li class="sort-option" role="option" data-value="az">
-                    A-Z
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <nav class="nav">
-        <button class="nav-button" title="Games" aria-label="Games" onclick="closeGame()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5.636 5.636a9 9 0 0 1 13.397 .747l-5.619 5.617l5.619 5.617a9 9 0 1 1 -13.397 -11.981z"></path>
-                <circle cx="11.5" cy="7.5" r="1" fill="currentColor"></circle>
-            </svg>
-        </button>
-
-        <button class="nav-button" title="AI" aria-label="AI" onclick="openAI()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path>
-                <path d="M12 2v2"></path>
-                <path d="M9 12v9"></path>
-                <path d="M15 12v9"></path>
-                <path d="M5 16l4 -2"></path>
-                <path d="M15 14l4 2"></path>
-                <path d="M9 18h6"></path>
-                <path d="M10 8v.01"></path>
-                <path d="M14 8v.01"></path>
-            </svg>
-        </button>
-
-        <button class="nav-button" title="Settings" aria-label="Settings" onclick="closeGame()">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z"></path>
-                <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path>
-            </svg>
-        </button>
+  <div id="center">
+    <img id="logo" src="Resources/nimbus.png" alt="Nimbus">
+    <nav id="nav">
+      <button type="button" aria-label="Games" title="Games">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" stroke="rgb(5,5,5)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.636 5.636a9 9 0 0 1 13.397 .747l-5.619 5.617l5.619 5.617a9 9 0 1 1 -13.397 -11.981z"></path><circle cx="11.5" cy="7.5" r="1" fill="rgb(5,5,5)"></circle></svg>
+      </button>
+      <button type="button" aria-label="Movies" title="Movies">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" stroke="rgb(5,5,5)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"></path><path d="M8 4l0 16"></path><path d="M16 4l0 16"></path><path d="M4 8l4 0"></path><path d="M4 16l4 0"></path><path d="M4 12l16 0"></path><path d="M16 8l4 0"></path><path d="M16 16l4 0"></path></svg>
+      </button>
+      <button type="button" aria-label="AI" title="AI">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" stroke="rgb(5,5,5)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"></path><path d="M12 8v-3"></path><path d="M12 4v.01"></path><path d="M3 13v3"></path><path d="M21 13v3"></path><path d="M9 13v.01"></path><path d="M15 13v.01"></path><path d="M9.5 17h5"></path></svg>
+      </button>
+      <button type="button" aria-label="Settings" title="Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" stroke="rgb(5,5,5)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path></svg>
+      </button>
     </nav>
+  </div>
 
-    <div class="clock" id="clock"></div>
-</header>
+  <div id="settings" aria-hidden="true">
+    <div class="s-layer" id="settings-scrim"></div>
+    <div id="settings-win">
+    <div class="s-layer" id="settings-blur"></div>
+    <aside class="s-layer" id="settings-side">
+      <h2>Settings</h2>
+      <button type="button" class="s-tab active" data-tab="backgrounds">Backgrounds</button>
+      <button type="button" class="s-tab" data-tab="sound">Sound</button>
+      <button type="button" class="s-tab" data-tab="display">Display</button>
+    </aside>
+    <section class="s-layer" id="settings-main">
+      <div class="s-panel active" id="tab-backgrounds">
+        <h3>Backgrounds</h3>
+        <div id="bg-current"></div>
+        <div id="bg-grid"></div>
+      </div>
+      <div class="s-panel" id="tab-sound">
+        <h3>Sound</h3>
+        <div class="s-row">
+          <span>Ambience</span>
+          <button type="button" class="s-btn" id="sound-toggle">On</button>
+        </div>
+        <div class="s-row">
+          <span>Volume</span>
+          <div class="s-ctl"><input type="range" id="sound-volume" min="0" max="100" step="1"><output id="sound-volume-out"></output></div>
+        </div>
+      </div>
+      <div class="s-panel" id="tab-display">
+        <h3>Display</h3>
+        <div class="s-row">
+          <span>Background blur</span>
+          <div class="s-ctl"><input type="range" id="blur-range" min="0" max="15" step="1"><output id="blur-out"></output></div>
+        </div>
+        <div class="s-row">
+          <span>Live background</span>
+          <button type="button" class="s-btn" id="live-toggle">On</button>
+        </div>
+      </div>
+    </section>
+    <button type="button" id="settings-close" aria-label="Close settings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+  </div>
 
-<main class="games-container">
-    <div class="games-grid" id="gamesGrid"></div>
-    <div class="no-results" id="noResults">No games found.</div>
-</main>
-
-<div class="game-player" id="gamePlayer">
-    <iframe id="gameFrame" src="about:blank" allowfullscreen></iframe>
-</div>
+  <audio id="ambience" src="Resources/ambience.mp3" loop></audio>
 
 <script>
-const clock = document.getElementById("clock");
-const topbar = document.getElementById("topbar");
-const gamesGrid = document.getElementById("gamesGrid");
-const gamePlayer = document.getElementById("gamePlayer");
-const gameFrame = document.getElementById("gameFrame");
-const gameBarTitle = document.getElementById("gameBarTitle");
-const gameSearch = document.getElementById("gameSearch");
-const searchClear = document.getElementById("searchClear");
-const sortDropdown = document.getElementById("sortDropdown");
-const sortBtn = document.getElementById("sortBtn");
-const sortLabel = document.getElementById("sortLabel");
-const sortOptions = document.querySelectorAll(".sort-option");
-let sortMode = "random";
-const noResults = document.getElementById("noResults");
+  var logo = document.getElementById('logo');
+  var ambience = document.getElementById('ambience');
+  logo.onerror = function () { logo.remove(); };
+  ambience.onerror = function () { ambience.remove(); };
 
-let allGames = [];
-let randomOrder = [];
-let currentTab = "games";
+  function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+  function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-function updateClock() {
-    clock.textContent = new Intl.DateTimeFormat("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-        second: "2-digit"
-    }).format(new Date());
-}
+  // ---- Backgrounds ----
+  var backdrop = null;
+  var currentBg = null;
+  var liveOn = read('nimbus.live') !== '0';
+  var bgButtons = [];
 
-updateClock();
-setInterval(updateClock, 1000);
-
-
-// Randomize games
-
-function shuffleGames(games) {
-    for (let i = games.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [games[i], games[j]] = [games[j], games[i]];
+  function setBackground(link) {
+    if (link === currentBg && backdrop) return;
+    if (!backdrop) {
+      var v = document.createElement('video');
+      v.id = 'backdrop';
+      v.muted = true;
+      v.loop = true;
+      v.autoplay = true;
+      v.setAttribute('playsinline', '');
+      v.onerror = function () { v.remove(); if (backdrop === v) backdrop = null; };
+      document.body.insertBefore(v, document.body.firstChild);
+      backdrop = v;
     }
-
-    return games;
-}
-
-
-// Load games
-
-async function loadGames() {
-    try {
-        const response = await fetch("games.json");
-
-        if (!response.ok) {
-            throw new Error("Could not load games.json");
-        }
-
-        const data = await response.json();
-        allGames = [...data.games];
-        randomOrder = shuffleGames([...allGames]);
-
-        renderGames();
-
-    } catch (error) {
-        console.error("Error loading games:", error);
+    var vid = backdrop;
+    vid.autoplay = liveOn;
+    vid.src = link;
+    if (liveOn) {
+      vid.play().catch(function () {});
+    } else {
+      // Not live: sit on the first frame
+      vid.pause();
+      vid.addEventListener('loadeddata', function () {
+        vid.pause();
+        try { vid.currentTime = 0; } catch (e) {}
+      }, { once: true });
     }
-}
+    currentBg = link;
+    save('nimbus.bg', link);
+    refreshBgButtons();
+  }
 
-
-// Draw the grid based on the current search + sort
-// (only draws while the Games tab is open)
-
-function renderGames() {
-    if (currentTab !== "games") return;
-
-    const term = gameSearch.value.trim().toLowerCase();
-
-    let games = sortMode === "az"
-        ? [...allGames].sort((a, b) => a.title.localeCompare(b.title))
-        : randomOrder;
-
-    games = games.filter(game => game.title.toLowerCase().includes(term));
-
-    gamesGrid.innerHTML = "";
-    noResults.style.display = games.length === 0 && allGames.length > 0 ? "block" : "none";
-
-    games.forEach(game => {
-        const card = document.createElement("div");
-        card.className = "game-card";
-
-        // Wrapper that holds the cover + gradient/name so they tilt as one piece
-        const tilt = document.createElement("div");
-        tilt.className = "game-tilt";
-
-        const cover = document.createElement("img");
-        cover.className = "game-cover";
-        cover.src = game.cover;
-        cover.alt = game.title;
-        cover.draggable = false;
-
-        const name = document.createElement("div");
-        name.className = "game-name";
-        name.textContent = game.title;
-
-        tilt.appendChild(cover);
-        tilt.appendChild(name);
-        card.appendChild(tilt);
-        gamesGrid.appendChild(card);
-
-        card.addEventListener("click", () => openGame(game));
-
-        addTiltEffect(card, tilt);
+  function refreshBgButtons() {
+    var nameEl = document.getElementById('bg-current');
+    nameEl.textContent = '';
+    bgButtons.forEach(function (item) {
+      var on = item.link === currentBg;
+      if (on) nameEl.textContent = item.title;
+      item.btn.disabled = on;
+      item.btn.textContent = on ? 'Enabled' : 'Enable';
     });
-}
+  }
 
-gameSearch.addEventListener("input", () => {
-    searchClear.classList.toggle("visible", gameSearch.value.length > 0);
-    renderGames();
-});
-
-searchClear.addEventListener("click", () => {
-    gameSearch.value = "";
-    searchClear.classList.remove("visible");
-    gameSearch.focus();
-    renderGames();
-});
-
-
-// Sort dropdown
-
-function toggleSortMenu(open) {
-    sortDropdown.classList.toggle("open", open);
-    sortBtn.setAttribute("aria-expanded", open);
-}
-
-sortBtn.addEventListener("click", () => {
-    toggleSortMenu(!sortDropdown.classList.contains("open"));
-});
-
-sortOptions.forEach(option => {
-    option.addEventListener("click", () => {
-        sortMode = option.dataset.value;
-
-        sortOptions.forEach(o => o.classList.toggle("selected", o === option));
-        sortLabel.textContent = option.textContent.trim();
-        toggleSortMenu(false);
-
-        // Pick Random again = fresh shuffle
-        if (sortMode === "random") {
-            randomOrder = shuffleGames([...allGames]);
-        }
-        renderGames();
+  function buildBackgrounds(list) {
+    var grid = document.getElementById('bg-grid');
+    grid.innerHTML = '';
+    bgButtons = [];
+    if (!list.length) {
+      grid.innerHTML = '<div class="s-empty">No backgrounds found.</div>';
+      return;
+    }
+    list.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'bg-card';
+      // Paused video = just the first frame
+      var preview = document.createElement('video');
+      preview.src = item.link + '#t=0.001';
+      preview.muted = true;
+      preview.preload = 'metadata';
+      preview.setAttribute('playsinline', '');
+      var info = document.createElement('div');
+      info.className = 'bg-info';
+      var title = document.createElement('div');
+      title.className = 'bg-title';
+      title.textContent = item.title || item.link;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 's-btn';
+      btn.textContent = 'Enable';
+      btn.addEventListener('click', function () { setBackground(item.link); });
+      info.appendChild(title);
+      info.appendChild(btn);
+      card.appendChild(preview);
+      card.appendChild(info);
+      grid.appendChild(card);
+      bgButtons.push({ link: item.link, title: item.title || item.link, btn: btn });
     });
-});
+    refreshBgButtons();
+  }
 
-document.addEventListener("click", event => {
-    if (!sortDropdown.contains(event.target)) toggleSortMenu(false);
-});
+  fetch('videos.json')
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var list = (data.videos || []).filter(function (v) { return v && v.link; });
+      buildBackgrounds(list);
+      if (!list.length) return;
+      var saved = read('nimbus.bg');
+      var pick = list.filter(function (v) { return v.link === saved; })[0] || list[0];
+      setBackground(pick.link);
+    })
+    .catch(function () {});
 
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") toggleSortMenu(false);
-});
+  // ---- Sound ----
+  var soundToggle = document.getElementById('sound-toggle');
+  var soundVolume = document.getElementById('sound-volume');
+  var soundOut = document.getElementById('sound-volume-out');
+  var vol = parseInt(read('nimbus.vol'), 10);
+  if (isNaN(vol)) vol = 30;
+  ambience.volume = vol / 100;
+  ambience.muted = read('nimbus.muted') === '1';
+  soundVolume.value = vol;
+  soundOut.textContent = vol + '%';
+  soundToggle.textContent = ambience.muted ? 'Off' : 'On';
 
+  soundVolume.addEventListener('input', function () {
+    ambience.volume = soundVolume.value / 100;
+    soundOut.textContent = soundVolume.value + '%';
+    save('nimbus.vol', soundVolume.value);
+  });
+  soundToggle.addEventListener('click', function () {
+    ambience.muted = !ambience.muted;
+    soundToggle.textContent = ambience.muted ? 'Off' : 'On';
+    save('nimbus.muted', ambience.muted ? '1' : '0');
+  });
 
-// Mouse tilt (applied to the wrapper so the gradient and name follow the image)
+  // ---- Display ----
+  var blurRange = document.getElementById('blur-range');
+  var blurOut = document.getElementById('blur-out');
+  function applyBlur(n) {
+    document.documentElement.style.setProperty('--bg-blur', n + 'px');
+    blurRange.value = n;
+    blurOut.textContent = n + 'px';
+  }
+  var savedBlur = parseInt(read('nimbus.blur'), 10);
+  applyBlur(isNaN(savedBlur) ? 5 : savedBlur);
+  blurRange.addEventListener('input', function () {
+    applyBlur(blurRange.value);
+    save('nimbus.blur', blurRange.value);
+  });
 
-function addTiltEffect(card, tilt) {
-    card.addEventListener("mousemove", event => {
-        const rect = card.getBoundingClientRect();
+  var liveToggle = document.getElementById('live-toggle');
+  liveToggle.textContent = liveOn ? 'On' : 'Off';
+  liveToggle.addEventListener('click', function () {
+    liveOn = !liveOn;
+    liveToggle.textContent = liveOn ? 'On' : 'Off';
+    save('nimbus.live', liveOn ? '1' : '0');
+    if (!backdrop) return;
+    backdrop.autoplay = liveOn;
+    if (liveOn) {
+      backdrop.play().catch(function () {});
+    } else {
+      backdrop.pause();
+      try { backdrop.currentTime = 0; } catch (e) {}
+    }
+  });
 
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
+  // ---- Settings window ----
+  var settings = document.getElementById('settings');
+  function openSettings() {
+    settings.classList.add('open');
+    settings.setAttribute('aria-hidden', 'false');
+  }
+  function closeSettings() {
+    settings.classList.remove('open');
+    settings.setAttribute('aria-hidden', 'true');
+  }
+  document.querySelector('#nav button[aria-label="Settings"]').addEventListener('click', openSettings);
+  document.getElementById('settings-close').addEventListener('click', closeSettings);
+  document.getElementById('settings-scrim').addEventListener('click', closeSettings);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSettings(); });
 
-        const rotateY = (x - 0.5) * 20;
-        const rotateX = (0.5 - y) * 20;
-
-        tilt.style.transform =
-            `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  document.querySelectorAll('.s-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.s-tab').forEach(function (t) { t.classList.toggle('active', t === tab); });
+      document.querySelectorAll('.s-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === 'tab-' + tab.dataset.tab);
+      });
     });
+  });
 
-    card.addEventListener("mouseleave", () => {
-        tilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+  ambience.play().catch(function () {});
+  function wake() {
+    ambience.play().catch(function () {});
+    var back = document.getElementById('backdrop');
+    if (back && liveOn) back.play().catch(function () {});
+    removeEventListener('pointerdown', wake);
+    removeEventListener('keydown', wake);
+  }
+  addEventListener('pointerdown', wake);
+  addEventListener('keydown', wake);
+
+  // Mouse tilt on the nav icons
+  document.querySelectorAll('#nav button').forEach(function (link) {
+    var icon = link.querySelector('svg');
+    link.addEventListener('mousemove', function (event) {
+      var rect = link.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width;
+      var y = (event.clientY - rect.top) / rect.height;
+      var rotateY = (x - 0.5) * 40;
+      var rotateX = (0.5 - y) * 40;
+      icon.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
     });
-}
-
-
-// Open game
-
-function openGame(game) {
-    gameFrame.src = game.url;
-    gameBarTitle.textContent = game.title;
-    gamePlayer.classList.add("active");
-    topbar.classList.add("in-game");
-    document.body.classList.add("in-game");
-}
-
-
-// Open AI page (removes the games from the page)
-
-function openAI() {
-    currentTab = "ai";
-    gamesGrid.innerHTML = "";
-    noResults.style.display = "none";
-
-    gameFrame.src = "Resources/ai.html";
-    gameBarTitle.textContent = "";
-    gamePlayer.classList.add("active");
-    topbar.classList.add("in-game");
-    document.body.classList.add("in-game");
-}
-
-
-// Close game / go back to the Games tab
-
-function closeGame() {
-    if (!gamePlayer.classList.contains("active")) return;
-
-    gamePlayer.classList.remove("active");
-    topbar.classList.remove("in-game");
-    document.body.classList.remove("in-game");
-    gameBarTitle.textContent = "";
-    gameFrame.src = "about:blank";
-
-    currentTab = "games";
-    renderGames();
-}
-
-loadGames();
+    link.addEventListener('mouseleave', function () {
+      icon.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  });
 </script>
+<script>
+// Nimbus games screen. Load after the page's main script.
+(function () {
+  var style = document.createElement('style');
+  style.textContent = `
+  /* ---------- Games ---------- */
+  #games {
+    position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column;
+    font-family: system-ui, Arial, sans-serif; color: #e8e8e8;
+    background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px);
+    opacity: 0; visibility: hidden; transform: scale(1.02);
+    transition: opacity .22s, transform .22s, visibility 0s .22s;
+  }
+  #games.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  #g-top { display: grid; grid-template-columns: 1fr minmax(0, 720px) 1fr; align-items: center; gap: 16px; padding: 16px 20px; }
+  #g-logo { height: 68px; max-width: 220px; object-fit: contain; justify-self: start; cursor: pointer; filter: drop-shadow(0 0 8px rgba(255,255,255,.25)); animation: g-float 4s ease-in-out infinite; transition: filter .25s, scale .25s; }
+  #g-logo:hover { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px rgba(150,190,255,.8)); scale: 1.1; }
+  @keyframes g-float { 50% { translate: 0 -5px; } }
+  @media (prefers-reduced-motion: reduce) { #g-logo { animation: none; } }
+  #g-tools { grid-column: 2; display: flex; gap: 10px; }
+  #g-search {
+    flex: 1; min-width: 0; font: inherit; font-size: 15px; color: #fff; padding: 11px 16px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; outline: none;
+  }
+  #g-search:focus { border-color: rgba(255,255,255,.45); }
+  #g-modes { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.06); }
+  #g-modes button { font: inherit; font-size: 14px; color: #a9a9a9; background: none; border: 0; border-radius: 9px; padding: 0 13px; cursor: pointer; }
+  #g-modes button:hover { color: #fff; }
+  #g-modes button.active { background: #fff; color: #050505; }
+  .g-x { grid-column: 3; justify-self: end; width: 36px; height: 36px; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: 22px; cursor: pointer; }
+  .g-x:hover { background: rgba(255,255,255,.18); }
+  #g-scroll { flex: 1; overflow-y: auto; padding: 8px 20px 32px; }
+  #g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 24px; }
+  #g-grid .s-empty { grid-column: 1 / -1; text-align: center; padding: 60px 0; }
+  .g-card { position: relative; aspect-ratio: 1 / 1; min-width: 0; perspective: 800px; transition: transform .2s ease; }
+  .g-tilt { position: absolute; inset: 0; border-radius: 25px; background: #1b1b1b; transform-style: preserve-3d; transition: transform .08s ease-out; will-change: transform; }
+  .g-card:hover { transform: scale(1.06); z-index: 2; }
+  .g-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+  .g-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 25px; }
+  .g-play span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 14px; border-radius: 25px; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.2; background: linear-gradient(to top, rgba(0,0,0,.85), transparent 55%); opacity: 0; transition: opacity .2s; }
+  .g-card:hover .g-play span, .g-play:focus-visible span { opacity: 1; }
+  .g-star {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 50%;
+    display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(0,0,0,.6);
+    opacity: 0; transition: opacity .15s, transform .15s;
+  }
+  .g-card:hover .g-star, .g-card:focus-within .g-star, .g-star.on { opacity: 1; }
+  .g-star:hover { transform: scale(1.12); }
+  .g-star.on { color: #ff4d6d; }
+  @media (hover: none) { .g-star { opacity: 1; } }
+  #g-player { position: absolute; inset: 0; z-index: 2; display: none; flex-direction: column; background: #050505; }
+  #g-player.open { display: flex; }
+  #g-bar { display: flex; align-items: center; gap: 14px; padding: 8px 12px; }
+  #g-name { flex: 1; font-weight: 600; }
+  #g-player iframe { flex: 1; width: 100%; border: 0; background: #000; }
+  @media (max-width: 760px) {
+    #g-top { grid-template-columns: 1fr auto; }
+    #g-tools { grid-column: 1 / -1; grid-row: 2; flex-direction: column; }
+    #g-modes button { flex: 1; padding: 8px 0; }
+    .g-x { grid-column: 2; grid-row: 1; }
+  }
 
+`;
+  document.head.appendChild(style);
+  document.body.insertAdjacentHTML('beforeend', `
+  <div id="games" aria-hidden="true">
+    <header id="g-top">
+      <img id="g-logo" src="Resources/nimbus.png" alt="Nimbus">
+      <div id="g-tools">
+        <input type="search" id="g-search" placeholder="Search games" aria-label="Search games" autocomplete="off">
+        <div id="g-modes">
+          <button type="button" data-mode="random">Random</button>
+          <button type="button" data-mode="az">A-Z</button>
+          <button type="button" data-mode="starred">Starred</button>
+        </div>
+      </div>
+      <button type="button" class="g-x" id="g-close" aria-label="Close games">&times;</button>
+    </header>
+    <div id="g-scroll"><div id="g-grid"><div class="s-empty">Loading games…</div></div></div>
+    <div id="g-player">
+      <div id="g-bar">
+        <button type="button" class="s-btn" id="g-back">Back</button>
+        <span id="g-name"></span>
+        <button type="button" class="s-btn" id="g-full">Fullscreen</button>
+      </div>
+    </div>
+  </div>
+
+`);
+
+  // ---- Games ----
+  var games = document.getElementById('games');
+  var gGrid = document.getElementById('g-grid');
+  var gSearch = document.getElementById('g-search');
+  var gPlayer = document.getElementById('g-player');
+  var gameList = null, gameMode = '', gameFrame = null, starred = [];
+  try { starred = JSON.parse(read('nimbus.stars')) || []; } catch (e) {}
+
+  document.getElementById('g-logo').onerror = function () { this.style.visibility = 'hidden'; };
+
+  function loadGames() {
+    fetch('games.json')
+      .then(function (res) { if (!res.ok) throw 0; return res.json(); })
+      .then(function (data) {
+        gameList = (Array.isArray(data) ? data : data.games || []).map(function (g) {
+          var title = g.title || g.name || 'Untitled';
+          var link = g.link || g.url;
+          return { title: title, link: link, html: g.html, image: g.image || g.cover || g.thumbnail, id: g.id || link || title };
+        }).filter(function (g) { return g.link || g.html; });
+        renderGames();
+      })
+      .catch(function () {
+        gGrid.innerHTML = '<div class="s-empty">Couldn’t load games.json. Check the file, then reopen Games.</div>';
+      });
+  }
+
+  function renderGames() {
+    if (!gameList) return;
+    var q = gSearch.value.trim().toLowerCase();
+    var list = gameList.filter(function (g) {
+      return g.title.toLowerCase().indexOf(q) > -1 && (gameMode !== 'starred' || starred.indexOf(g.id) > -1);
+    });
+    if (gameMode === 'az') list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+    gGrid.innerHTML = '';
+    if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 's-empty';
+      empty.textContent = gameMode === 'starred' && !q ? 'No starred games yet. Hover a game and press +.' : 'No games found.';
+      gGrid.appendChild(empty);
+    }
+    list.forEach(function (g) {
+      var card = document.createElement('div');
+      card.className = 'g-card';
+      var play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'g-play';
+      if (g.image) {
+        var img = document.createElement('img');
+        img.src = g.image; img.alt = ''; img.loading = 'lazy';
+        img.onerror = function () { img.remove(); };
+        play.appendChild(img);
+      }
+      var name = document.createElement('span');
+      name.textContent = g.title;
+      play.appendChild(name);
+      play.onclick = function () { playGame(g); };
+
+      var star = document.createElement('button');
+      star.type = 'button';
+      function paint() {
+        var on = starred.indexOf(g.id) > -1;
+        star.className = 'g-star' + (on ? ' on' : '');
+        star.setAttribute('aria-label', (on ? 'Unstar ' : 'Star ') + g.title);
+        star.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="' + (on ? 'currentColor' : 'none') + '"><path d="' +
+          (on ? 'M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20.5 9C20.5 15 12 20 12 20z' : 'M12 5v14M5 12h14') + '"/></svg>';
+      }
+      star.onclick = function () {
+        var i = starred.indexOf(g.id);
+        if (i > -1) starred.splice(i, 1); else starred.push(g.id);
+        save('nimbus.stars', JSON.stringify(starred));
+        if (gameMode === 'starred') renderGames(); else paint();
+      };
+      paint();
+      var tilt = document.createElement('div');
+      tilt.className = 'g-tilt';
+      tilt.appendChild(play);
+      tilt.appendChild(star);
+      card.appendChild(tilt);
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        tilt.style.transform = 'rotateX(' + (0.5 - y) * 20 + 'deg) rotateY(' + (x - 0.5) * 20 + 'deg)';
+      });
+      card.addEventListener('mouseleave', function () { tilt.style.transform = ''; });
+      gGrid.appendChild(card);
+    });
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+  }
+
+  var originalOrder = null;
+  document.querySelectorAll('#g-modes button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!gameList) return;
+      originalOrder = originalOrder || gameList.slice();
+      var m = b.dataset.mode;
+      // Random reshuffles on every click; the others toggle off
+      gameMode = (gameMode === m && m !== 'random') ? '' : m;
+      gameList = originalOrder.slice();
+      if (gameMode === 'random') shuffle(gameList);
+      document.querySelectorAll('#g-modes button').forEach(function (x) { x.classList.toggle('active', x.dataset.mode === gameMode); });
+      renderGames();
+    });
+  });
+  gSearch.addEventListener('input', renderGames);
+
+  function playGame(g) {
+    closeGame();
+    gameFrame = document.createElement('iframe');
+    gameFrame.allow = 'fullscreen; autoplay; gamepad';
+    gameFrame.title = g.title;
+    if (g.html) gameFrame.srcdoc = g.html; else gameFrame.src = g.link;
+    gameFrame.onload = function () { gameFrame && gameFrame.focus(); };
+    gPlayer.appendChild(gameFrame);
+    document.getElementById('g-name').textContent = g.title;
+    gPlayer.classList.add('open');
+    ambience.pause();
+    if (backdrop) backdrop.pause();
+  }
+
+  function closeGame() {
+    if (!gameFrame) return;
+    gameFrame.remove(); gameFrame = null;
+    gPlayer.classList.remove('open');
+    ambience.play().catch(function () {});
+    if (backdrop && liveOn) backdrop.play().catch(function () {});
+  }
+
+  function closeGames() {
+    closeGame();
+    games.classList.remove('open');
+    games.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelector('#nav button[aria-label="Games"]').addEventListener('click', function () {
+    games.classList.add('open');
+    games.setAttribute('aria-hidden', 'false');
+    if (!gameList) loadGames();
+  });
+  document.getElementById('g-close').addEventListener('click', closeGames);
+  document.getElementById('g-back').addEventListener('click', closeGame);
+  document.getElementById('g-full').addEventListener('click', function () {
+    if (gameFrame && gameFrame.requestFullscreen) gameFrame.requestFullscreen();
+  });
+  addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (gameFrame) closeGame(); else closeGames();
+  });
+})();
+</script>
 </body>
 </html>
